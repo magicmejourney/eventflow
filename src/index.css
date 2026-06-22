@@ -111,5 +111,6 @@ td.r,th.r{text-align:right}
 .banner h2{font-size:16px;font-weight:800;margin-bottom:4px;color:var(--brand-ink)}
 .banner p{font-size:13px;opacity:.85;line-height:1.5}
 .toast{display:inline-flex;align-items:center;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:9px 15px;border-radius:10px;margin-top:10px;animation:fadeInOut 2.5s ease forwards}
+.toast-bottom{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);margin-top:0;z-index:100;white-space:nowrap;box-shadow:0 4px 20px rgba(28,23,38,.18)}
 @keyframes fadeInOut{0%{opacity:0;transform:translateY(4px)}15%{opacity:1;transform:translateY(0)}75%{opacity:1}100%{opacity:0}}
 @media print{nav.tabs,.tabs,.row-actions,.back,.demo-badge,.hint,.banner,.confetti-layer{display:none}.card:hover{transform:none}body{background:white}}

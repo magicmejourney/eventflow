@@ -93,6 +93,8 @@ export default function App(){
   const [form,setForm]=useState({client:"",phone:"",type:"",date:""})
   const [toastVisible,setToastVisible]=useState(false)
   const notifyStaff=()=>{ setToastVisible(true); setTimeout(()=>setToastVisible(false),2500) }
+  const [waToast,setWaToast]=useState(false)
+  const notifyWA=()=>{ setWaToast(true); setTimeout(()=>setWaToast(false),2500) }
 
   const inquiries=events.filter(e=>e.status==="inquiry")
   const confirmed=events.filter(e=>e.status==="confirmed")
@@ -230,9 +232,11 @@ export default function App(){
                 </div>
                 <div className="row-actions">
                   <button className="btn ghost sm" onClick={()=>window.print()}>🖨 Print staff sheet</button>
+                  <button className="btn primary sm" onClick={notifyWA}>📲 Notify staff on WhatsApp</button>
                   <button className="btn ghost sm" onClick={notifyStaff}>🔔 Notify staff</button>
                 </div>
                 {toastVisible && <div className="toast">✓ Task sent to staff</div>}
+                {waToast && <div className="toast toast-bottom">✓ Task sent to {open.activities.length} staff via WhatsApp</div>}
               </div>
             </>) : (
               <div className="hint">Pick one or more activities above and the staff task card and material order list will appear here instantly.</div>
